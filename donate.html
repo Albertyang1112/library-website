@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate a book</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/donate.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <h1>Donate a book</h1>
+    <p class="page-intro">Tell us about the book you'd like to give. We'll get back to you about drop-off.</p>
+    <form id="donate-form" class="form card" novalidate>
+      <div class="field">
+      <label for="title">Book title</label>
+      <input id="title" name="title" type="text" required>
+      <span class="field-error" data-error-for="title"></span>
+    </div>
+      <div class="field">
+      <label for="author">Author</label>
+      <input id="author" name="author" type="text" required>
+      <span class="field-error" data-error-for="author"></span>
+    </div>
+      <div class="field">
+      <label for="isbn">ISBN (optional)</label>
+      <input id="isbn" name="isbn" type="text" inputmode="numeric" pattern="(97[89])?[0-9]{9}[0-9Xx]" aria-describedby="isbn-hint">
+      <span class="field-hint" id="isbn-hint">10 or 13 digits, no dashes.</span>
+      <span class="field-error" data-error-for="isbn"></span>
+    </div>
+      <div class="field">
+      <label for="condition">Condition</label>
+      <select id="condition" name="condition" required>
+        <option value="">Choose one…</option>
+        <option>Like new</option>
+        <option>Good</option>
+        <option>Fair</option>
+      </select>
+      <span class="field-error" data-error-for="condition"></span>
+    </div>
+      <div class="field">
+      <label for="donorName">Your name</label>
+      <input id="donorName" name="donorName" type="text" required autocomplete="name">
+      <span class="field-error" data-error-for="donorName"></span>
+    </div>
+      <div class="field">
+      <label for="donorEmail">Your email</label>
+      <input id="donorEmail" name="donorEmail" type="email" required autocomplete="email">
+      <span class="field-error" data-error-for="donorEmail"></span>
+    </div>
+      <div class="form-message" role="status" hidden></div>
+    <button class="btn btn--primary" type="submit">Offer this book</button>
+    </form>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

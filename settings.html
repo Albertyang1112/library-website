@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account settings</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/settings.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <h1>Account settings</h1>
+
+    <p id="signed-out" hidden><a href="signin.html?next=settings.html">Sign in</a> to see your account settings.</p>
+
+    <div id="account" hidden>
+      <section class="card account-card">
+        <h2>Account</h2>
+        <p><strong id="account-name"></strong></p>
+        <p>Signed in as <strong id="account-email"></strong></p>
+        <p id="librarian-link" hidden><a href="admin.html">Manage books and people</a></p>
+        <button class="btn btn--secondary" type="button" id="sign-out">Sign out</button>
+      </section>
+
+      <section class="section">
+        <h2>Notifications</h2>
+        <form id="settings-form" class="form card" novalidate>
+          <fieldset class="field">
+            <legend>Send reminders by</legend>
+            <label class="checkbox"><input type="checkbox" name="email"> Email</label>
+            <label class="checkbox"><input type="checkbox" name="sms"> Text message</label>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Remind me about</legend>
+            <label class="checkbox"><input type="checkbox" name="dueReminders"> Books that are due soon</label>
+            <label class="checkbox"><input type="checkbox" name="holdReady"> Holds that are ready to pick up</label>
+          </fieldset>
+          <div class="form-message" role="status" hidden></div>
+          <button class="btn btn--primary" type="submit">Save settings</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Password</h2>
+        <form id="password-form" class="form card" novalidate>
+          <input type="text" name="username" autocomplete="username" hidden>
+          <div class="field" id="current-field">
+            <label for="current">Current password</label>
+            <input id="current" name="current" type="password" maxlength="200" autocomplete="current-password">
+            <span class="field-error" data-error-for="current"></span>
+          </div>
+          <div class="field">
+            <label for="next">New password</label>
+            <input id="next" name="next" type="password" required minlength="8" maxlength="200" autocomplete="new-password">
+            <span class="field-hint">At least 8 characters.</span>
+            <span class="field-error" data-error-for="next"></span>
+          </div>
+          <div class="form-message" role="status" hidden></div>
+          <button class="btn btn--primary" type="submit">Change password</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

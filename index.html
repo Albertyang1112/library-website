@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1>Welcome to the library</h1>
+      <p class="page-intro">Find your next book or reserve a study room.</p>
+    </section>
+
+    <section class="section">
+      <div class="section__header">
+        <h2>New arrivals</h2>
+        <a href="catalog.html?sort=newest">See all</a>
+      </div>
+      <div id="new-arrivals" class="book-grid"></div>
+    </section>
+
+    <section class="section explore" aria-label="Explore the library">
+      <nav class="quick-links" aria-labelledby="quick-links-title">
+        <h2 id="quick-links-title">Quick Links</h2>
+        <ul>
+          <li><a href="my-books.html">My Books</a></li>
+          <li><a href="card.html">My Library Card</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+          <li><a href="faq.html#library-card">Get a Library Card</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="about.html">About the Library</a></li>
+        </ul>
+      </nav>
+      <a class="link-box" href="rooms.html">
+        <img src="assets/images/rooms.jpg" alt="" width="640" height="448" loading="lazy">
+        <div class="link-box__text">
+          <h3>Reserve a Study Room</h3>
+          <p>For groups or individuals</p>
+        </div>
+      </a>
+      <a class="link-box" href="catalog.html">
+        <img src="assets/images/catalog.jpg" alt="" width="640" height="448" loading="lazy">
+        <div class="link-box__text">
+          <h3>Browse the Catalog</h3>
+          <p>Print, ebooks, and audiobooks</p>
+        </div>
+      </a>
+      <a class="link-box" href="hours.html">
+        <img src="assets/images/hours.jpg" alt="" width="640" height="448" loading="lazy">
+        <div class="link-box__text">
+          <h3>Hours &amp; Locations</h3>
+          <p>When and where to find us</p>
+        </div>
+      </a>
+      <a class="link-box" href="donate.html">
+        <img src="assets/images/donate.jpg" alt="" width="640" height="448" loading="lazy">
+        <div class="link-box__text">
+          <h3>Donate a Book</h3>
+          <p>Give your books a new home</p>
+        </div>
+      </a>
+      <a class="link-box" href="suggest.html">
+        <img src="assets/images/suggest.jpg" alt="" width="640" height="448" loading="lazy">
+        <div class="link-box__text">
+          <h3>Suggest a Purchase</h3>
+          <p>Tell us what's missing</p>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

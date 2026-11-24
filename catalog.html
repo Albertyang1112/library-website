@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/catalog.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/catalog.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <h1>Catalog</h1>
+
+    <form class="catalog-search" id="search-form" role="search">
+      <label class="visually-hidden" for="search">Search by title, author, or ISBN</label>
+      <input id="search" name="q" type="search" placeholder="Title, author, or ISBN" autocomplete="off" list="search-suggestions">
+      <datalist id="search-suggestions"></datalist>
+      <button class="btn btn--primary" type="submit">Search</button>
+    </form>
+
+    <div class="catalog-layout">
+      <aside class="filters" aria-label="Filters">
+        <fieldset><legend>Genre</legend><div id="filter-genre"></div></fieldset>
+        <fieldset>
+          <legend>Availability</legend>
+          <label class="checkbox"><input type="radio" name="availability" value="any" checked> Any</label>
+          <label class="checkbox"><input type="radio" name="availability" value="available"> Available now</label>
+          <label class="checkbox"><input type="radio" name="availability" value="checked-out"> Checked out</label>
+        </fieldset>
+        <fieldset><legend>Format</legend><div id="filter-format"></div></fieldset>
+        <fieldset><legend>Age group</legend><div id="filter-age"></div></fieldset>
+        <fieldset><legend>Language</legend><div id="filter-language"></div></fieldset>
+        <fieldset>
+          <legend>Publication year</legend>
+          <label for="year-from">From</label> <input id="year-from" type="number" inputmode="numeric">
+          <label for="year-to">To</label> <input id="year-to" type="number" inputmode="numeric">
+        </fieldset>
+        <button class="btn btn--secondary" type="button" id="clear-filters">Clear filters</button>
+      </aside>
+
+      <section aria-label="Results">
+        <div class="results-toolbar">
+          <p id="result-count" role="status"></p>
+          <label>Sort by
+            <select id="sort">
+              <option value="title">Title A–Z</option>
+              <option value="author">Author A–Z</option>
+              <option value="popularity">Most popular</option>
+              <option value="newest">Newest arrivals</option>
+              <option value="pubDate">Publication date</option>
+              <option value="rating">Rating</option>
+            </select>
+          </label>
+        </div>
+        <div id="results" class="book-grid"></div>
+        <button class="btn btn--secondary load-more" type="button" id="load-more" hidden>Load more</button>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

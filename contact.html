@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/contact.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <h1>Contact us</h1>
+    <form id="contact-form" class="form card" novalidate>
+      <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required autocomplete="name">
+      <span class="field-error" data-error-for="name"></span>
+    </div>
+      <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <span class="field-error" data-error-for="email"></span>
+    </div>
+      <div class="field">
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic" required>
+        <option value="">Choose one…</option>
+        <option>My account</option>
+        <option>Borrowing</option>
+        <option>Something else</option>
+      </select>
+      <span class="field-error" data-error-for="topic"></span>
+    </div>
+      <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required minlength="10"></textarea>
+      <span class="field-error" data-error-for="message"></span>
+    </div>
+      <div class="form-message" role="status" hidden></div>
+    <button class="btn btn--primary" type="submit">Send message</button>
+    </form>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

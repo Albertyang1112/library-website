@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/signin.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <div class="card signin">
+      <h1 id="signin-title">Sign in</h1>
+      <div id="signin-message" role="status" hidden></div>
+      <button class="btn btn--secondary" type="button" id="google-button">Continue with Google</button>
+      <p class="signin__or">or</p>
+      <form class="form" id="signin-form" novalidate>
+        <div class="field" id="name-field" hidden>
+          <label for="name">Name (optional)</label>
+          <input id="name" name="name" type="text" maxlength="100" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="200" autocomplete="username">
+          <span class="field-error" data-error-for="email"></span>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required maxlength="200" autocomplete="current-password">
+          <span class="field-hint" id="password-hint" hidden>At least 8 characters.</span>
+          <span class="field-error" data-error-for="password"></span>
+        </div>
+        <button class="btn btn--primary" type="submit" id="submit">Sign in</button>
+      </form>
+      <button class="btn btn--link" type="button" id="switch-mode">Create an account</button>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

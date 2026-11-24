@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage the library</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/pages/admin.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <h1>Manage the library</h1>
+    <p id="no-access"></p>
+    <div id="admin-message" role="status" hidden></div>
+
+    <div id="admin" hidden>
+      <section class="section">
+        <h2>Books</h2>
+        <div class="table-wrap" id="books"></div>
+        <h3 class="admin-heading" id="book-form-title">Add a book</h3>
+        <form id="book-form" class="card admin-form" novalidate>
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required maxlength="300">
+            <span class="field-error" data-error-for="title"></span>
+          </div>
+          <div class="field">
+            <label for="author">Author</label>
+            <input id="author" name="author" type="text">
+            <span class="field-error" data-error-for="author"></span>
+          </div>
+          <div class="field">
+            <label for="isbn">ISBN</label>
+            <input id="isbn" name="isbn" type="text">
+            <span class="field-error" data-error-for="isbn"></span>
+          </div>
+          <div class="field">
+            <label for="cover">Cover image link</label>
+            <input id="cover" name="cover" type="text">
+            <span class="field-error" data-error-for="cover"></span>
+          </div>
+          <div class="field">
+            <label for="genre">Genre</label>
+            <input id="genre" name="genre" type="text">
+            <span class="field-error" data-error-for="genre"></span>
+          </div>
+          <div class="field">
+            <label for="language">Language</label>
+            <input id="language" name="language" type="text">
+            <span class="field-error" data-error-for="language"></span>
+          </div>
+          <div class="field">
+            <label for="format">Format</label>
+            <select id="format" name="format"><option value="print">Print</option><option value="ebook">Ebook</option><option value="audiobook">Audiobook</option></select>
+          </div>
+          <div class="field">
+            <label for="ageGroup">Age group</label>
+            <select id="ageGroup" name="ageGroup"><option value="adult">Adult</option><option value="teen">Teen</option><option value="kids">Kids</option></select>
+          </div>
+          <div class="field">
+            <label for="pubYear">Publication year</label>
+            <input id="pubYear" name="pubYear" type="number" step="1">
+            <span class="field-error" data-error-for="pubYear"></span>
+          </div>
+          <div class="field">
+            <label for="pageCount">Pages</label>
+            <input id="pageCount" name="pageCount" type="number" min="1" step="1">
+            <span class="field-error" data-error-for="pageCount"></span>
+          </div>
+          <div class="field">
+            <label for="callNumber">Call number</label>
+            <input id="callNumber" name="callNumber" type="text">
+            <span class="field-error" data-error-for="callNumber"></span>
+          </div>
+          <div class="field">
+            <label for="section">Section of the building</label>
+            <input id="section" name="section" type="text">
+            <span class="field-error" data-error-for="section"></span>
+          </div>
+          <div class="field">
+            <label for="totalCopies">Copies the library owns</label>
+            <input id="totalCopies" name="totalCopies" type="number" required min="0" step="1" value="1">
+            <span class="field-error" data-error-for="totalCopies"></span>
+          </div>
+          <div class="field">
+            <label for="dateAdded">Date added (blank = today)</label>
+            <input id="dateAdded" name="dateAdded" type="date">
+            <span class="field-error" data-error-for="dateAdded"></span>
+          </div>
+          <div class="field admin-form__wide">
+            <label for="summary">Summary</label>
+            <textarea id="summary" name="summary" maxlength="4000"></textarea>
+          </div>
+          <div class="admin-form__wide">
+            <button class="btn btn--primary" type="submit" id="book-submit">Add book</button>
+            <button class="btn btn--secondary" type="button" id="book-cancel" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Checked out</h2>
+        <div class="table-wrap" id="loans"></div>
+      </section>
+
+      <section class="section">
+        <h2>People</h2>
+        <div class="table-wrap" id="users"></div>
+        <h3 class="admin-heading">Add a person</h3>
+        <form id="user-form" class="card admin-form" novalidate>
+          <div class="field">
+            <label for="user-email">Email</label>
+            <input id="user-email" name="email" type="email" required autocomplete="off">
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+          <div class="field">
+            <label for="user-name">Name</label>
+            <input id="user-name" name="name" type="text">
+            <span class="field-error" data-error-for="user-name"></span>
+          </div>
+          <div class="field">
+            <label for="user-password">Starting password</label>
+            <input id="user-password" name="password" type="password" required minlength="8" autocomplete="new-password">
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role"><option value="member">Member</option><option value="librarian">Librarian</option></select>
+          </div>
+          <div class="admin-form__wide"><button class="btn btn--primary" type="submit">Add person</button></div>
+        </form>
+        <h3 class="admin-heading">Reset someone's password</h3>
+        <form id="reset-form" class="card admin-form" novalidate>
+          <div class="field">
+            <label for="reset-email">Email</label>
+            <input id="reset-email" name="email" type="email" required autocomplete="off">
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+          <div class="field">
+            <label for="reset-password">New password</label>
+            <input id="reset-password" name="password" type="password" required minlength="8" autocomplete="new-password">
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+          <div class="admin-form__wide"><button class="btn btn--primary" type="submit">Reset password</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
