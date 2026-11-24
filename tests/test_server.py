@@ -304,6 +304,7 @@ class ServerTest(unittest.TestCase):
         for path in ("/server/web.py", "/run.py", "/.git/config", "/.env", "/.env.example", "/instance/library.db", "/README.md", "/tests/test_server.py",
                      "/../run.py", "/css/../run.py", "/css/../.env", "/css/%2e%2e/run.py", "/css/..%2f..%2frun.py", "/data/..%5c..%5crun.py", "/js/../server/schema.sql", "//etc/passwd", "/C:/x.css"):
             self.assertEqual(p("GET", path)[0], 404, path)
+        self.assertEqual(p("GET", "/pages/index.html")[0], 404)
         for path in ("/", "/index.html", "/admin.html", "/js/api.js", "/css/base.css", "/data/rooms.json", "/assets/images/rooms.jpg"):
             self.assertEqual(p("GET", path)[0], 200, path)
         self.assertEqual(p.headers["Cache-Control"], "no-cache")

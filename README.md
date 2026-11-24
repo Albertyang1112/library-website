@@ -40,7 +40,7 @@ server/accounts.py    accounts, passwords, sessions, Google sign-in
 server/admin.py       what librarians can do
 server/web.py         the web server and the list of /api addresses
 tests/                server tests
-*.html                one file per page
+pages/                one HTML file per page; the addresses stay short (localhost:8000/catalog.html)
 css/                  base.css (variables, header, footer), components.css, pages/
 js/api.js             ★ THE data layer: every page gets and changes data through it
 js/auth.js            who is signed in

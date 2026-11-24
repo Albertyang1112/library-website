@@ -303,7 +303,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.command not in ("GET", "HEAD"):
             raise ApiError("Not allowed.", 405)
         name = unquote(path).lstrip("/") or "index.html"
-        target = (ROOT / name).resolve()
+        target = (ROOT / "pages" / name if "/" not in name else ROOT / name).resolve()
         if not SITE_FILE.fullmatch(name) or not target.is_relative_to(ROOT) or any(p.startswith(".") for p in name.split("/")) or not target.is_file():
             return self.reply(404, b"Page not found.", "text/plain; charset=utf-8")
         kind = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
