@@ -12,11 +12,7 @@ const NAV_LINKS = [
 
 const FOOTER_LINKS = [
   { href: 'about.html', label: 'About' },
-  { href: 'faq.html', label: 'FAQ & library cards' },
-  { href: 'contact.html', label: 'Contact us' },
-  { href: 'donate.html', label: 'Donate a book' },
-  { href: 'suggest.html', label: 'Suggest a purchase' },
-  { href: 'card.html', label: 'My library card' },
+  { href: 'faq.html', label: 'FAQ' },
   { href: 'settings.html', label: 'Account settings' },
 ];
 
@@ -36,11 +32,11 @@ function headerHTML() {
     <a class="skip-link" href="#main">Skip to content</a>
     ${ANNOUNCEMENT ? `<div class="announcement" role="status">${ANNOUNCEMENT}</div>` : ''}
     <div class="site-header__bar container">
-      <form class="header-search" action="catalog.html" role="search">
+      ${currentPage() === 'catalog.html' ? '' : `<form class="header-search" action="catalog.html" role="search">
         <label class="visually-hidden" for="header-q">Search the catalog</label>
         <input id="header-q" name="q" type="search" placeholder="Title, author, or ISBN">
         <button class="btn btn--primary" type="submit">Search</button>
-      </form>
+      </form>`}
       <div class="account-link" id="account-link"></div>
       <button class="nav-toggle btn btn--secondary" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -49,11 +45,14 @@ function headerHTML() {
     </nav>`;
 }
 
-async function renderAccountLink(slot) {
+async function renderAccountLink(header) {
   const user = await getSession().catch(() => null);
-  slot.innerHTML = user
+  header.querySelector('#account-link').innerHTML = user
     ? '<a class="btn btn--secondary" href="settings.html">Account settings</a>'
     : `<a class="btn btn--secondary" href="${signInLink()}">Sign in</a>`;
+  if (user?.role === 'librarian') {
+    header.querySelector('.site-nav ul').insertAdjacentHTML('beforeend', linkList([{ href: 'admin.html', label: 'Manage' }]));
+  }
 }
 
 function footerHTML() {
@@ -81,7 +80,7 @@ function mount() {
   if (header) {
     header.classList.add('site-header');
     header.innerHTML = headerHTML();
-    renderAccountLink(header.querySelector('#account-link'));
+    renderAccountLink(header);
     const toggle = header.querySelector('.nav-toggle');
     const nav = header.querySelector('.site-nav');
     toggle.addEventListener('click', () => {

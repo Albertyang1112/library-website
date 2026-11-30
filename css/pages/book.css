@@ -1,0 +1,33 @@
+.back-link { margin-bottom: var(--space-5); }
+
+.book-detail {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.book-detail__cover .cover { width: 100%; }
+.book-detail__info { max-width: 72ch; }
+.book-detail__author { font-size: 1.1rem; color: var(--color-muted); }
+
+.book-detail__status { margin-block: var(--space-5); display: grid; gap: var(--space-3); }
+.book-detail__availability { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+#book-actions p { margin: 0 0 var(--space-2); }
+#book-actions .pickup { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); max-width: 280px; }
+
+.book-detail__summary { margin-bottom: var(--space-6); }
+
+.book-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+.book-facts dt { font-size: 0.85rem; color: var(--color-muted); }
+.book-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .book-detail { grid-template-columns: 1fr; gap: var(--space-5); }
+  .book-detail__cover { max-width: 200px; }
+}

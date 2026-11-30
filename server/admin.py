@@ -2,7 +2,7 @@ import sqlite3
 
 from .accounts import check_password, create_user, get_user, hash_password, user_json
 from .db import BOOK_FIELDS, ApiError, insert_book, transaction
-from .library import RENEW_DAYS, add_days, book_json, check_date, fill_holds, find_book, today
+from .library import RENEW_DAYS, add_days, book_json, check_date, fill_holds, find_book, pickup_by, today
 
 NUMBERS = {"pubYear": (-3000, 2200), "pageCount": (1, 100000), "totalCopies": (0, 10000)}
 
@@ -75,7 +75,7 @@ def delete_book(conn, book_id):
 
 
 def list_users(conn):
-    keys = ("id", "email", "name", "role", "cardNumber", "memberSince")
+    keys = ("id", "email", "name", "role", "accountNumber", "memberSince")
     return [{k: user_json(r)[k] for k in keys} for r in conn.execute("SELECT * FROM users ORDER BY email")]
 
 
@@ -107,9 +107,10 @@ def edit_user(conn, me, user_id, data):
 
 def list_loans(conn):
     rows = conn.execute("""SELECT l.*, b.title, u.email FROM loans l JOIN books b ON b.id = l.book_id JOIN users u ON u.id = l.user_id
-                           WHERE l.returned_on IS NULL ORDER BY l.due_on""")
+                           WHERE l.returned_on IS NULL ORDER BY l.return_requested_on IS NULL, l.due_on""")
     return [{"id": str(r["id"]), "title": r["title"], "email": r["email"], "dueDate": r["due_on"],
-             "extensionStatus": r["extension_status"], "extensionReason": r["extension_reason"]} for r in rows]
+             "extensionStatus": r["extension_status"], "extensionReason": r["extension_reason"],
+             "returnRequestedOn": r["return_requested_on"]} for r in rows]
 
 
 def _open_loan(conn, loan_id):
@@ -122,8 +123,16 @@ def _open_loan(conn, loan_id):
 def return_loan(conn, loan_id):
     with transaction(conn):
         loan = _open_loan(conn, loan_id)
-        conn.execute("UPDATE loans SET returned_on = ? WHERE id = ?", (today(), loan_id))
+        conn.execute("UPDATE loans SET returned_on = ? WHERE id = ?", (loan["return_requested_on"] or today(), loan_id))
         fill_holds(conn, loan["book_id"])
+
+
+def reject_return(conn, loan_id):
+    with transaction(conn):
+        loan = _open_loan(conn, loan_id)
+        if not loan["return_requested_on"]:
+            raise ApiError("That book wasn't marked as returned.")
+        conn.execute("UPDATE loans SET return_requested_on = NULL WHERE id = ?", (loan_id,))
 
 
 def decide_extension(conn, loan_id, approve):
@@ -133,3 +142,11 @@ def decide_extension(conn, loan_id, approve):
             raise ApiError("There is no extension request to answer.")
         due = add_days(max(loan["due_on"], today()), RENEW_DAYS) if approve else loan["due_on"]
         conn.execute("UPDATE loans SET extension_status = ?, due_on = ? WHERE id = ?", ("approved" if approve else "denied", due, loan_id))
+
+
+def book_waitlist(conn, book_id):
+    find_book(conn, book_id)
+    rows = conn.execute("""SELECT h.*, u.email, u.name FROM holds h JOIN users u ON u.id = h.user_id
+                           WHERE h.book_id = ? AND h.status IN ('waiting', 'ready') ORDER BY h.id""", (book_id,))
+    return [{"position": n, "email": r["email"], "name": r["name"], "placedOn": r["placed_on"], "branchId": r["branch_id"],
+             "readyForPickup": r["status"] == "ready", "pickupBy": pickup_by(r)} for n, r in enumerate(rows, start=1)]

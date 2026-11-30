@@ -39,6 +39,9 @@ body {
   line-height: 1.5;
   color: var(--color-text);
   background: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 [hidden] { display: none !important; }
@@ -68,7 +71,7 @@ a:hover { color: var(--color-primary-hover); }
   padding-inline: var(--space-4);
 }
 
-main { padding-block: var(--space-6) var(--space-7); min-height: 60vh; }
+main { padding-block: var(--space-6) var(--space-7); flex: 1 0 auto; }
 
 .page-intro { color: var(--color-muted); max-width: 65ch; }
 

@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Study rooms</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/rooms.css">
   <script type="module" src="js/layout.js"></script>
   <script type="module" src="js/pages/rooms.js"></script>
 </head>
@@ -14,27 +16,35 @@
 
   <main id="main" class="container">
     <h1>Book a study room</h1>
-    <p class="page-intro">Pick a room, a date, and an open time slot. Bookings show up on your My Books page.</p>
+    <p class="page-intro">Pick a room, a date, and an open time. Each booking is one hour, and your bookings show up on your My Books page.</p>
     <div id="action-message" role="status" hidden></div>
 
-    <section class="section">
-      <h2>1. Choose a room</h2>
-      <div id="rooms"></div>
+    <section class="section" aria-labelledby="step-room">
+      <h2 id="step-room">1. Choose a room</h2>
+      <div id="rooms" class="room-list" role="radiogroup" aria-labelledby="step-room"></div>
     </section>
 
     <div id="booking-steps" hidden>
-      <section class="section">
-        <h2>2. Choose a date and time</h2>
-        <div class="field" style="max-width: 240px">
-          <label for="date">Date</label>
-          <input id="date" type="date">
+      <section class="section" aria-labelledby="step-time">
+        <h2 id="step-time">2. Choose a date and time</h2>
+        <div class="date-picker">
+          <button class="btn btn--secondary" type="button" id="prev-day" aria-label="Previous day">←</button>
+          <label class="visually-hidden" for="date">Date</label>
+          <input id="date" type="date" required>
+          <button class="btn btn--secondary" type="button" id="next-day" aria-label="Next day">→</button>
+          <span id="date-label" class="date-picker__label"></span>
         </div>
-        <div id="slots"></div>
+        <div id="slots" class="slot-grid" aria-live="polite"></div>
+        <ul class="slot-key">
+          <li><span class="slot-key__swatch slot-key__swatch--open"></span>Open</li>
+          <li><span class="slot-key__swatch slot-key__swatch--booked"></span>Booked</li>
+          <li><span class="slot-key__swatch slot-key__swatch--mine"></span>Yours</li>
+        </ul>
       </section>
 
-      <section class="section">
-        <h2>3. Confirm</h2>
-        <div id="confirm"></div>
+      <section class="section" aria-labelledby="step-confirm">
+        <h2 id="step-confirm">3. Confirm</h2>
+        <div id="confirm" class="card confirm-card"></div>
       </section>
     </div>
   </main>

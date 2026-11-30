@@ -55,7 +55,7 @@ def _recent(key):
 
 def user_json(row):
     return {"id": str(row["id"]), "email": row["email"], "name": row["name"], "role": row["role"],
-            "cardNumber": row["card_number"], "memberSince": row["created_on"],
+            "accountNumber": row["card_number"], "memberSince": row["created_on"],
             "hasPassword": row["password_hash"] is not None, "hasGoogle": row["google_sub"] is not None,
             "notifications": {"email": bool(row["notify_email"]), "sms": bool(row["notify_sms"]),
                               "dueReminders": bool(row["notify_due"]), "holdReady": bool(row["notify_hold"])}}

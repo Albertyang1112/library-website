@@ -10,6 +10,11 @@
 
 .filters { display: grid; gap: var(--space-5); }
 .filters fieldset legend { font-weight: 700; margin-bottom: var(--space-2); }
+.filters .checkbox { margin-bottom: var(--space-1); }
+.filter-count { color: var(--color-muted); font-size: 0.85rem; }
+.year-range { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.year-range label { display: grid; gap: var(--space-1); font-size: 0.9rem; }
+.filters-toggle { display: none; }
 
 .results-toolbar {
   display: flex;
@@ -23,5 +28,8 @@
 .load-more { margin: var(--space-6) auto 0; display: flex; }
 
 @media (max-width: 768px) {
-  .catalog-layout { grid-template-columns: 1fr; }
+  .catalog-layout { grid-template-columns: 1fr; gap: var(--space-4); }
+  .filters-toggle { display: inline-flex; justify-self: start; }
+  .filters { display: none; }
+  .filters.is-open { display: grid; }
 }

@@ -1,7 +1,8 @@
 export const RULES = {
   loanDays: 21,
   renewDays: 14,
-  maxRenewals: 2,
+  maxRenewals: 1,
+  holdPickupDays: 3,
 };
 
 const NO_SERVER = "The library server isn't running. Start it with: python run.py";
@@ -66,9 +67,6 @@ export const cancelBooking = (bookingId) => call('DELETE', `/bookings/${id(booki
 
 export const getBranches = () => loadJSON('branches');
 
-export const submitDonation = (data) => call('POST', '/submissions/donation', data);
-export const suggestPurchase = (data) => call('POST', '/submissions/purchase-suggestion', data);
-export const sendContactMessage = (data) => call('POST', '/submissions/contact', data);
 
 export const addBook = (book) => call('POST', '/admin/books', book);
 export const editBook = (bookId, book) => call('PUT', `/admin/books/${id(bookId)}`, book);
@@ -79,3 +77,7 @@ export const editUser = (userId, changes) => call('PATCH', `/admin/users/${id(us
 export const getOpenLoans = () => call('GET', '/admin/loans');
 export const returnLoan = (loanId) => call('POST', `/admin/loans/${id(loanId)}/return`);
 export const decideExtension = (loanId, approve) => call('POST', `/admin/loans/${id(loanId)}/extension`, { approve });
+export const requestReturn = (bookId) => call('POST', `/loans/${id(bookId)}/return`);
+export const cancelReturn = (bookId) => call('DELETE', `/loans/${id(bookId)}/return`);
+export const rejectReturn = (loanId) => call('POST', `/admin/loans/${id(loanId)}/not-received`);
+export const getWaitlist = (bookId) => call('GET', `/admin/books/${id(bookId)}/waitlist`);

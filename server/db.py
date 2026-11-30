@@ -51,6 +51,21 @@ def insert_book(conn, values):
     return conn.execute(f"INSERT INTO books ({', '.join(cols)}) VALUES ({marks})", [values[c] for c in cols]).lastrowid
 
 
+ADDED_COLUMNS = [
+    ("loans", "return_requested_on", "TEXT"),
+    ("holds", "ready_on", "TEXT"),
+    ("holds", "expired_on", "TEXT"),
+]
+
+
+def upgrade(conn):
+    for table, column, kind in ADDED_COLUMNS:
+        existing = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
+        if column not in existing:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
+    conn.execute("UPDATE holds SET ready_on = ? WHERE status = 'ready' AND ready_on IS NULL", (date.today().isoformat(),))
+
+
 def init():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     is_new = not DB_PATH.exists()
@@ -58,6 +73,7 @@ def init():
     try:
         conn.execute("PRAGMA journal_mode = WAL")
         conn.executescript((ROOT / "server" / "schema.sql").read_text(encoding="utf-8"))
+        upgrade(conn)
         if is_new:
             with transaction(conn):
                 for book in read_data("books"):

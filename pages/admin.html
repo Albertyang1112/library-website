@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manage the library</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <script type="module" src="js/layout.js"></script>
@@ -19,9 +20,10 @@
 
     <div id="admin" hidden>
       <section class="section">
-        <h2>Books</h2>
+        <h2 class="heading-with-badge">Books <span class="badge badge--warning" id="copies-count" hidden></span></h2>
+        <p class="page-intro">Every book in the catalog. <strong>On the shelf</strong> is how many copies can be borrowed right now. <strong>Waitlist</strong> is how many people have placed a hold and are lined up for the next copy. Books with 3 or more people waiting per copy are marked <strong>Needs more copies</strong>.</p>
         <div class="table-wrap" id="books"></div>
-        <h3 class="admin-heading" id="book-form-title">Add a book</h3>
+        <h3 class="admin-heading">Add a book</h3>
         <form id="book-form" class="card admin-form" novalidate>
           <div class="field">
             <label for="title">Title</label>
@@ -96,14 +98,13 @@
             <textarea id="summary" name="summary" maxlength="4000"></textarea>
           </div>
           <div class="admin-form__wide">
-            <button class="btn btn--primary" type="submit" id="book-submit">Add book</button>
-            <button class="btn btn--secondary" type="button" id="book-cancel" hidden>Cancel</button>
+            <button class="btn btn--primary" type="submit">Add book</button>
           </div>
         </form>
       </section>
 
       <section class="section">
-        <h2>Checked out</h2>
+        <h2 class="heading-with-badge">Checked out <span class="badge badge--warning" id="returns-count" hidden></span></h2>
         <div class="table-wrap" id="loans"></div>
       </section>
 

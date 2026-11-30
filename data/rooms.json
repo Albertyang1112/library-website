@@ -1,4 +1,11 @@
 {
   "slots": ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"],
-  "rooms": []
+  "rooms": [
+    { "id": "study-1", "name": "Study Room 1", "branchId": null, "capacity": 4, "features": ["Whiteboard"] },
+    { "id": "study-2", "name": "Study Room 2", "branchId": null, "capacity": 4, "features": ["Whiteboard"] },
+    { "id": "study-3", "name": "Study Room 3", "branchId": null, "capacity": 4, "features": ["Whiteboard"] },
+    { "id": "study-4", "name": "Study Room 4", "branchId": null, "capacity": 4, "features": ["Whiteboard"] },
+    { "id": "group-1", "name": "Group Room 1", "branchId": null, "capacity": 8, "features": ["Whiteboard", "TV screen"] },
+    { "id": "group-2", "name": "Group Room 2", "branchId": null, "capacity": 8, "features": ["Whiteboard", "TV screen"] }
+  ]
 }

@@ -27,6 +27,7 @@ async function init() {
 
   document.getElementById('account-name').textContent = user.name;
   document.getElementById('account-email').textContent = user.email;
+  document.getElementById('account-number').textContent = user.accountNumber;
   document.getElementById('librarian-link').hidden = user.role !== 'librarian';
   document.getElementById('sign-out').addEventListener('click', async () => {
     await signOut();

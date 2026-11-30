@@ -1,0 +1,71 @@
+.room-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-3);
+}
+
+.room-list > .empty { grid-column: 1 / -1; }
+
+.room-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.room-card:hover { border-color: var(--color-primary); }
+.room-card input { position: absolute; opacity: 0; pointer-events: none; }
+.room-card:has(input:checked) { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface)); }
+.room-card:has(input:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.room-card__name { font-weight: 700; font-size: 1.05rem; }
+.room-card__meta { color: var(--color-muted); font-size: 0.9rem; }
+.room-card__features { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+
+.date-picker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); }
+.date-picker input { width: auto; }
+.date-picker__label { color: var(--color-muted); font-weight: 600; margin-left: var(--space-2); }
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--space-2);
+}
+.slot-grid > .empty { grid-column: 1 / -1; }
+.slot-grid[aria-busy="true"] { opacity: 0.5; }
+
+.slot {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.slot__time { font-weight: 700; }
+.slot__status { font-size: 0.8rem; color: var(--color-muted); }
+.slot--open { border-color: var(--color-success); }
+.slot--open:hover { background: var(--color-success-bg); }
+.slot.is-selected { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.slot.is-selected .slot__status { color: var(--color-on-primary); }
+.slot--booked, .slot--past { background: var(--color-bg); color: var(--color-muted); cursor: not-allowed; text-decoration: line-through; }
+.slot--mine { background: var(--color-warning-bg); border-color: var(--color-warning); color: var(--color-warning); cursor: default; }
+.slot:disabled { opacity: 1; }
+
+.slot-key { display: flex; flex-wrap: wrap; gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-3) 0 0; color: var(--color-muted); font-size: 0.85rem; }
+.slot-key li { display: flex; align-items: center; gap: var(--space-1); }
+.slot-key__swatch { width: 14px; height: 14px; border-radius: 3px; border: 2px solid var(--color-border); }
+.slot-key__swatch--open { border-color: var(--color-success); }
+.slot-key__swatch--booked { background: var(--color-bg); }
+.slot-key__swatch--mine { background: var(--color-warning-bg); border-color: var(--color-warning); }
+
+.confirm-card { max-width: 420px; display: grid; gap: var(--space-1); }
+.confirm-card p { margin: 0; }
+.confirm-card .btn { margin-top: var(--space-3); justify-self: start; }
+.confirm-card__what { font-size: 1.1rem; }

@@ -55,9 +55,11 @@ export function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => map[c]);
 }
 
-export function showMessage(el, text, type = 'info') {
-  el.textContent = text;
-  el.className = `notice notice--${type}`;
+export function showMessage(el, text, type = 'info', html = false) {
+  if (html) el.innerHTML = text;
+  else el.textContent = text;
+  el.classList.remove('notice--info', 'notice--success', 'notice--warning', 'notice--danger');
+  el.classList.add('notice', `notice--${type}`);
   el.hidden = false;
 }
 

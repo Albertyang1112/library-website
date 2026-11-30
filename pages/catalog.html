@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catalog</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/catalog.css">
@@ -24,7 +25,8 @@
     </form>
 
     <div class="catalog-layout">
-      <aside class="filters" aria-label="Filters">
+      <button class="btn btn--secondary filters-toggle" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <aside class="filters" id="filters" aria-label="Filters">
         <fieldset><legend>Genre</legend><div id="filter-genre"></div></fieldset>
         <fieldset>
           <legend>Availability</legend>
@@ -37,10 +39,12 @@
         <fieldset><legend>Language</legend><div id="filter-language"></div></fieldset>
         <fieldset>
           <legend>Publication year</legend>
-          <label for="year-from">From</label> <input id="year-from" type="number" inputmode="numeric">
-          <label for="year-to">To</label> <input id="year-to" type="number" inputmode="numeric">
+          <div class="year-range">
+            <label>From <input id="year-from" type="number" inputmode="numeric" min="-3000" max="2200" step="1"></label>
+            <label>To <input id="year-to" type="number" inputmode="numeric" min="-3000" max="2200" step="1"></label>
+          </div>
         </fieldset>
-        <button class="btn btn--secondary" type="button" id="clear-filters">Clear filters</button>
+        <button class="btn btn--secondary" type="button" id="clear-filters" hidden>Clear filters</button>
       </aside>
 
       <section aria-label="Results">

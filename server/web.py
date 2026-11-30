@@ -15,7 +15,7 @@ from .db import ROOT, ApiError, connect
 SITE_FILE = re.compile(r"(?:[a-z0-9-]+\.html|(?:css|js|assets|data)/[\w./-]+\.(?:css|js|json|jpg|jpeg|png|webp|svg))", re.I)
 mimetypes.add_type("text/javascript", ".js")
 
-CSP = ("default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; "
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'")
 
 
@@ -121,6 +121,14 @@ def _(r): return library.check_out(r.conn, r.user["id"], r.data.get("bookId"))
 def _(r, book_id): return library.renew(r.conn, r.user["id"], book_id)
 
 
+@route("POST", r"/api/loans/(\d+)/return", "member")
+def _(r, book_id): return library.request_return(r.conn, r.user["id"], book_id)
+
+
+@route("DELETE", r"/api/loans/(\d+)/return", "member")
+def _(r, book_id): return library.cancel_return(r.conn, r.user["id"], book_id)
+
+
 @route("POST", r"/api/loans/(\d+)/extension", "member")
 def _(r, book_id): return library.request_extension(r.conn, r.user["id"], book_id, str(r.data.get("reason") or ""))
 
@@ -149,16 +157,16 @@ def _(r, booking_id):
     return {}
 
 
-@route("POST", r"/api/submissions/([a-z-]+)")
-def _(r, kind): return library.submit(r.conn, r.user["id"] if r.user else None, kind, r.data)
-
-
 @route("POST", r"/api/admin/books", "librarian")
 def _(r): return admin.add_book(r.conn, r.data)
 
 
 @route("PUT", r"/api/admin/books/(\d+)", "librarian")
 def _(r, book_id): return admin.edit_book(r.conn, book_id, r.data)
+
+
+@route("GET", r"/api/admin/books/(\d+)/waitlist", "librarian")
+def _(r, book_id): return admin.book_waitlist(r.conn, book_id)
 
 
 @route("DELETE", r"/api/admin/books/(\d+)", "librarian")
@@ -186,6 +194,12 @@ def _(r): return admin.list_loans(r.conn)
 @route("POST", r"/api/admin/loans/(\d+)/return", "librarian")
 def _(r, loan_id):
     admin.return_loan(r.conn, loan_id)
+    return {}
+
+
+@route("POST", r"/api/admin/loans/(\d+)/not-received", "librarian")
+def _(r, loan_id):
+    admin.reject_return(r.conn, loan_id)
     return {}
 
 
@@ -275,6 +289,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.conn = connect()
                 self.token = self.cookie("session")
                 self.user = accounts.session_user(self.conn, self.token)
+                library.expire_holds(self.conn)
                 if who != "anyone" and not self.user:
                     raise ApiError("Sign in first.", 401)
                 if who == "librarian" and self.user["role"] != "librarian":

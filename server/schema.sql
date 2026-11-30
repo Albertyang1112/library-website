@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS loans (
   renewals         INTEGER NOT NULL DEFAULT 0,
   extension_status TEXT CHECK (extension_status IN ('pending', 'approved', 'denied')),
   extension_reason TEXT NOT NULL DEFAULT '',
-  returned_on      TEXT
+  returned_on      TEXT,
+  return_requested_on TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_open_loan ON loans(book_id, user_id) WHERE returned_on IS NULL;
 
@@ -59,7 +60,9 @@ CREATE TABLE IF NOT EXISTS holds (
   user_id   INTEGER NOT NULL REFERENCES users(id),
   branch_id TEXT,
   placed_on TEXT NOT NULL,
-  status    TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'ready', 'fulfilled', 'cancelled'))
+  status    TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'ready', 'fulfilled', 'cancelled')),
+  ready_on  TEXT,
+  expired_on TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_open_hold ON holds(book_id, user_id) WHERE status IN ('waiting', 'ready');
 
@@ -70,15 +73,6 @@ CREATE TABLE IF NOT EXISTS room_bookings (
   date    TEXT NOT NULL,
   slot    TEXT NOT NULL,
   UNIQUE (room_id, date, slot)
-);
-
-CREATE TABLE IF NOT EXISTS submissions (
-  id         INTEGER PRIMARY KEY,
-  type       TEXT NOT NULL CHECK (type IN ('donation', 'purchase-suggestion', 'contact')),
-  user_id    INTEGER REFERENCES users(id),
-  data       TEXT NOT NULL,
-  status     TEXT NOT NULL DEFAULT 'received',
-  created_on TEXT NOT NULL
 );
 
 CREATE VIEW IF NOT EXISTS book_status AS
