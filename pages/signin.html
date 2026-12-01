@@ -31,7 +31,13 @@
         </div>
         <div class="field">
           <label for="password">Password</label>
-          <input id="password" name="password" type="password" required maxlength="200" autocomplete="current-password">
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" required maxlength="200" autocomplete="current-password">
+            <button class="password-toggle" type="button" id="password-toggle" aria-label="Show password" aria-pressed="false" aria-controls="password">
+              <svg class="password-toggle__show" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="password-toggle__hide" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2.1 0 3.9.7 5.4 1.7M22 12s-3.6 7-10 7c-2.1 0-3.9-.7-5.4-1.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>
+            </button>
+          </div>
           <span class="field-hint" id="password-hint" hidden>At least 8 characters.</span>
           <span class="field-error" data-error-for="password"></span>
         </div>

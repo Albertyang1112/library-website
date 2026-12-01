@@ -23,7 +23,17 @@ function setMode(create) {
   message.hidden = true;
 }
 
+const passwordToggle = document.getElementById('password-toggle');
+
+function showPassword(show) {
+  form.elements.password.type = show ? 'text' : 'password';
+  passwordToggle.setAttribute('aria-pressed', String(show));
+  passwordToggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+}
+
 async function init() {
+  passwordToggle.addEventListener('click', () => showPassword(form.elements.password.type === 'password'));
+
   if (await getSession()) {
     location.replace('settings.html');
     return;
@@ -41,6 +51,7 @@ async function init() {
     event.preventDefault();
     if (!validateForm(form)) return;
     const { name, email, password } = form.elements;
+    showPassword(false);
     try {
       if (creating) await signUp(name.value, email.value, password.value);
       else await signIn(email.value, password.value);
